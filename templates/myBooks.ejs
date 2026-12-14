@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>My Library</title>
+   <link rel="stylesheet" href="/style/style.css">
+</head>
+<body>
+   <h1>My Books (<%= books.length %>)</h1>
+   <a href="/"><button>Back to home</button></a>
+
+   <% books.forEach((book) => { %>
+      <%
+         const statusColors = {
+            "Want to Read": "purple",
+            "Reading": "rgb(177, 146, 89)",
+            "Finished": "rgb(109, 168, 109)",
+            "Did not Finish": "gray"
+         };
+      %>
+
+      <div class="book-display">
+         <img src="<%= book.coverImage %>" alt="Cover of <%= book.title %>" width="170">
+         <div>
+            <ul>
+               <li><strong>Title:</strong> <%= book.title %></li>
+               <li><strong>Author(s):</strong> <%= book.authors.join(", ") %></li>
+               <li><strong>Published:</strong> <%= book.publishedDate || "N/A" %></li>
+               <li><strong>Pages:</strong> <%= book.pageCount ?? "N/A" %></li>
+               <li><strong>ISBN:</strong> <%= book.isbn || "N/A" %></li>
+               <li><strong>Status:</strong> 
+                  <span style="color: <%= statusColors[book.status] || 'black' %>">
+                     <%= book.status %>
+                  </span>
+               </li>
+               <li><strong>Review:</strong> <%= book.review || "No review" %></li>
+               
+            </ul>
+
+            <form method="post" action="/mybooks/remove" onsubmit="return confirm('Remove <%= book.title%>?');">
+                <input type="hidden" name="googleId" value="<%= book.googleId %>">
+                <button type="submit" id="remove-button">Remove</button>
+            </form>
+            <form method="post" action="/confirmation" style="display:inline;">
+               <input type="hidden" name="googleId"      value="<%= book.googleId %>">
+               <input type="hidden" name="title"         value="<%= book.title %>">
+               <input type="hidden" name="authors"       value="<%= book.authors.join('|') %>">
+               <input type="hidden" name="publishedDate" value="<%= book.publishedDate %>">
+               <input type="hidden" name="pageCount"     value="<%= book.pageCount ?? '' %>">
+               <input type="hidden" name="isbn"          value="<%= book.isbn %>">
+               <input type="hidden" name="coverImage"    value="<%= book.coverImage %>">
+               <input type="hidden" name="review"        value="<%= book.review %>">
+               <input type="hidden" name="mystatus"      value="<%= book.status %>">
+               <button type="submit">Edit</button>
+            </form>
+         </div>
+      </div>
+   <% }) %>
+</body>
+</html>

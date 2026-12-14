@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8"><title>Confirm & Review</title>
+   <link rel="stylesheet" href="/style/style.css">
+</head>
+<body>
+   <a href="/mybooks"><button>my books</button></a>
+   <div class="book-display">
+      <img src="<%= book.coverImage %>" alt="Cover of <%= book.title %>" width="170">
+      <div>
+         <ul>
+            <li><strong>Title:</strong> <%= book.title %></li>
+            <li><strong>Author(s):</strong> <%= book.authors.join(", ") %></li>
+            <li><strong>Published:</strong> <%= book.publishedDate || "N/A" %></li>
+            <li><strong>Pages:</strong> <%= book.pageCount ?? "N/A" %></li>
+            <li><strong>ISBN:</strong> <%= book.isbn || "N/A" %></li>
+         </ul>
+
+         <form method="post" action="/confirmation/add">
+            <input type="hidden" name="googleId"      value="<%= book.googleId %>">
+            <input type="hidden" name="title"         value="<%= book.title %>">
+            <input type="hidden" name="authors"       value="<%= book.authors.join('|') %>">
+            <input type="hidden" name="publishedDate" value="<%= book.publishedDate %>">
+            <input type="hidden" name="pageCount"     value="<%= book.pageCount ?? '' %>">
+            <input type="hidden" name="isbn"          value="<%= book.isbn %>">
+            <input type="hidden" name="coverImage"    value="<%= book.coverImage %>">
+
+            My Status:
+           <input type="radio" name="mystatus" value="Want to Read"
+               <%= (book.status === "Want to Read" || !book.status) ? "checked" : "" %>>
+            <label style="color:purple">Want to Read</label>
+
+            <input type="radio" name="mystatus" value="Reading"
+               <%= book.status === "Reading" ? "checked" : "" %>>
+            <label style="color:rgb(177, 146, 89)">Reading</label>
+
+            <input type="radio" name="mystatus" value="Finished"
+               <%= book.status === "Finished" ? "checked" : "" %>>
+            <label style="color:rgb(109, 168, 109)">Finished</label>
+
+            <input type="radio" name="mystatus" value="Did not Finish"
+               <%= book.status === "Did not Finish" ? "checked" : "" %>>
+            <label style="color:gray">Did not Finish</label><br>
+
+            <label for="review">Your review:</label><br>
+            <textarea id="review" name="review" rows="4" cols="40" placeholder="Add a review"><%= book.review %></textarea>
+            <br>
+            <button type="submit">Add to my library</button>
+         </form>
+      </div>
+   </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+@font-face {
+  font-family: 'IMFellDWPica';
+  src: url('/style/IMFellDWPica-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'IMFellDWPica', sans-serif;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+#remove-button:hover{
+  background-color: rgba(255, 102, 102, 0.444);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+#content {
+  font-family: 'IMFellDWPica', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; 
+  margin: 0;
+}
+
+.book-display {
+  border:1px solid #ccc; 
+  padding:10px; 
+  margin:10px 0; 
+  display:flex; 
+  gap:12px;
+}
+
+input {
+  font-family: 'IMFellDWPica', sans-serif;
+}
+
+button {
+  font-family: 'IMFellDWPica', sans-serif;
+  margin: 1px;
+}
+
+textarea {
+  font-family: 'IMFellDWPica', sans-serif;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 400px); 
+  gap: 16px;
+  justify-content: center;
+}
+
+.book-card {
+  width: 400px;
+  height: 240px;              
+  box-sizing: border-box;     
+  border: 1px solid #ccc;
+  padding: 10px;
+  display: flex;
+  gap: 12px;
+  overflow: hidden;           
+}
+
+.book-card img {
+  width: 96px;
+  height: 100%;
+  object-fit: contain;       
+  flex-shrink: 0;          
+}
+
+.book-info {
+  overflow: hidden;      
+}
