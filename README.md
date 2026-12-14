@@ -10,4 +10,4 @@ APIs Information - Google Books https://developers.google.com/books/docs/overvie
 
 Contact Email - dahnkim@terpmail.umd.edu
 
-Deployed App Link - Link to the online deployment of the app (e.g., link to Render entry).
+Deployed App Link - https://three35-final-project-cgay.onrender.com/
