@@ -4,7 +4,7 @@ const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
 const path = require("path");
-const portNumber = 5000;
+const portNumber = process.env.PORT || 5000;
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.set("view engine", "ejs");
